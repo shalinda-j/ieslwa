@@ -1,0 +1,39 @@
+{
+    "name": "IESL Western Australia",
+    "short_name": "IESL WA",
+    "description": "Institution of Engineers Sri Lanka - Western Australia Chapter. Professional engineering association serving Sri Lankan engineers in Perth and across WA.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#101c36",
+    "theme_color": "#1a2f5a",
+    "lang": "en-AU",
+    "dir": "ltr",
+    "categories": ["education", "business", "social"],
+    "icons": [
+        {
+            "src": "/images/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "/favicon.ico",
+            "sizes": "32x32 16x16",
+            "type": "image/x-icon"
+        }
+    ]
+}

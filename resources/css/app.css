@@ -1,0 +1,1044 @@
+/* Google Fonts - Professional Typography */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ════════════════════════════════════════════════════
+   CROSS-BROWSER NORMALIZATION
+   Catches Safari/Firefox/Edge quirks that pure Tailwind misses
+   ════════════════════════════════════════════════════ */
+
+/* Safari needs the -webkit- prefix for backdrop-filter (used by glassmorphism). */
+.backdrop-blur,
+.backdrop-blur-sm,
+.backdrop-blur-md,
+.backdrop-blur-lg,
+.backdrop-blur-xl,
+.backdrop-blur-2xl,
+.backdrop-blur-3xl,
+.backdrop-blur-xs {
+    -webkit-backdrop-filter: var(--tw-backdrop-blur);
+}
+
+/* Safari sometimes shows BOTH a native chevron AND a custom one on <select>. */
+select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+/* Remove Tailwind Forms background-image chevron on selects styled with custom icons */
+select.appearance-none {
+    background-image: none !important;
+}
+
+/* Modern viewport units: prefer dvh when supported (fixes mobile address-bar
+   resize jumps), fall back to vh on Safari < 15.4 / Chrome < 108. */
+@supports (height: 100dvh) {
+    .h-screen-d { height: 100dvh; }
+    .min-h-screen-d { min-height: 100dvh; }
+}
+@supports not (height: 100dvh) {
+    .h-screen-d { height: 100vh; }
+    .min-h-screen-d { min-height: 100vh; }
+}
+
+/* iOS Safari momentum scroll on overflow containers */
+.overflow-auto,
+.overflow-y-auto,
+.overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Tap-highlight removal on Android Chrome (the grey flash on tap). */
+a, button, [role="button"], input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Form input zoom-on-focus is Safari iOS default at <16px — prevent by
+   guaranteeing 16px minimum on inputs (Tailwind text-sm/14px triggers zoom). */
+@media (max-width: 640px) {
+    input[type="text"], input[type="email"], input[type="tel"],
+    input[type="number"], input[type="password"], input[type="search"],
+    input[type="url"], input[type="date"], textarea, select {
+        font-size: 16px;
+    }
+}
+
+/* Firefox image rendering for tiny logos (sharper at small sizes) */
+img {
+    image-rendering: auto;
+}
+
+/* Remove default Safari -webkit-text-size-adjust which can make iOS text huge */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* Hide elements until Alpine.js loads */
+[x-cloak] { display: none !important; }
+
+@layer utilities {
+
+    /* Custom Scrollbar - Professional Thin Style */
+    .scrollbar-thin::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.3);
+        border-radius: 10px;
+        transition: background 0.3s;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+        background: rgba(100, 116, 139, 0.5);
+    }
+
+    /* Firefox */
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(100, 116, 139, 0.3) transparent;
+    }
+}
+
+/* Base Styles */
+@layer base {
+    body {
+        @apply font-body text-gray-900 antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-display font-bold;
+    }
+
+    h1 {
+        @apply text-4xl md:text-5xl lg:text-6xl;
+    }
+
+    h2 {
+        @apply text-3xl md:text-4xl lg:text-5xl;
+    }
+
+    h3 {
+        @apply text-2xl md:text-3xl lg:text-4xl;
+    }
+}
+
+/* Custom Components */
+@layer components {
+
+    /* Button Styles */
+    .btn {
+        @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 active:scale-95;
+    }
+
+    .btn-primary {
+        @apply bg-gradient-to-r from-brand-500 to-brand-600 text-white shadow-luxury hover:shadow-luxury-lg hover:from-brand-600 hover:to-brand-700;
+    }
+
+    .btn-secondary {
+        @apply bg-gradient-to-r from-accent-500 to-accent-600 text-white shadow-lg hover:shadow-xl hover:from-accent-600 hover:to-accent-700;
+    }
+
+    .btn-outline {
+        @apply border-2 border-brand-500 text-brand-600 hover:bg-brand-500 hover:text-white;
+    }
+
+    .btn-glass {
+        @apply glass text-white hover:bg-white/20;
+    }
+
+    /* Card Styles */
+    .card {
+        @apply bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden;
+    }
+
+    .card-luxury {
+        @apply bg-gradient-to-br from-white to-gray-50 rounded-2xl shadow-luxury hover:shadow-luxury-lg transition-all duration-300 overflow-hidden border border-gray-100;
+    }
+
+    .card-glass {
+        @apply glass rounded-2xl shadow-xl backdrop-blur-lg;
+    }
+
+    /* Section Styles */
+    .section {
+        @apply py-16 md:py-24 lg:py-32;
+    }
+
+    .section-title {
+        @apply text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4 text-gray-900;
+    }
+
+    .section-subtitle {
+        @apply text-lg md:text-xl text-gray-600 font-body;
+    }
+
+    /* Container */
+    .container-custom {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+        @apply bg-gradient-to-r from-brand-500 via-luxury-purple to-luxury-pink bg-clip-text text-transparent;
+    }
+
+    /* Hover Effects */
+    .hover-lift {
+        @apply transition-transform duration-300 hover:-translate-y-2;
+    }
+
+    .hover-glow {
+        @apply transition-shadow duration-300 hover:shadow-glow;
+    }
+
+    /* Navigation */
+    .nav-link {
+        @apply text-gray-700 hover:text-brand-600 font-medium transition-colors duration-200 relative;
+    }
+
+    .nav-link::after {
+        content: '';
+        @apply absolute bottom-0 left-0 w-0 h-0.5 bg-brand-500 transition-all duration-300;
+    }
+
+    .nav-link:hover::after {
+        @apply w-full;
+    }
+
+    /* Form Inputs */
+    .input {
+        @apply w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 transition-all duration-200 outline-none;
+    }
+
+    .textarea {
+        @apply w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 transition-all duration-200 outline-none resize-none;
+    }
+
+    /* Auth Page Utilities - Mapped to Components */
+    .auth-input {
+        @apply input pl-11;
+    }
+
+    .auth-btn {
+        @apply btn btn-primary w-full justify-center;
+    }
+
+    .auth-checkbox {
+        @apply rounded border-gray-300 text-brand-600 shadow-sm focus:border-brand-300 focus:ring focus:ring-brand-200 focus:ring-opacity-50;
+    }
+
+    .auth-link {
+        @apply text-brand-600 hover:text-brand-800 transition-colors underline decoration-brand-200 hover:decoration-brand-500;
+    }
+
+    .input-icon {
+        @apply absolute left-4 top-3.5 text-gray-400;
+    }
+
+    /* ── Prose Content Styles ── */
+    .prose {
+        color: #374151;
+        font-size: 1rem;
+        line-height: 1.75;
+    }
+    .prose h1, .prose h2, .prose h3, .prose h4 {
+        color: #111827;
+        font-weight: 700;
+        margin-top: 1.5em;
+        margin-bottom: 0.75em;
+    }
+    .prose h1 { font-size: 2.25em; }
+    .prose h2 { font-size: 1.5em; }
+    .prose h3 { font-size: 1.25em; }
+    .prose h4 { font-size: 1.125em; }
+    .prose p {
+        margin-bottom: 1.25em;
+    }
+    .prose a {
+        color: #2369e6;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+    .prose a:hover {
+        color: #1b4fd0;
+    }
+    .prose strong {
+        color: #111827;
+        font-weight: 600;
+    }
+    .prose ul, .prose ol {
+        margin-top: 1em;
+        margin-bottom: 1em;
+        padding-left: 1.5em;
+    }
+    .prose li {
+        margin-bottom: 0.5em;
+    }
+    .prose ul li {
+        list-style-type: disc;
+    }
+    .prose ol li {
+        list-style-type: decimal;
+    }
+    .prose blockquote {
+        border-left: 4px solid #2369e6;
+        padding-left: 1em;
+        margin-left: 0;
+        margin-right: 0;
+        color: #4b5563;
+        font-style: italic;
+    }
+    .prose code {
+        color: #dc2626;
+        background-color: #f3f4f6;
+        padding: 0.125em 0.25em;
+        border-radius: 0.25em;
+        font-size: 0.875em;
+    }
+    .prose pre {
+        background-color: #1f2937;
+        color: #f9fafb;
+        padding: 1em;
+        border-radius: 0.5em;
+        overflow-x: auto;
+    }
+    .prose pre code {
+        color: inherit;
+        background: none;
+        padding: 0;
+    }
+    .prose img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 0.5em;
+        margin: 2em 0;
+    }
+    .prose hr {
+        border-color: #e5e7eb;
+        margin: 2em 0;
+    }
+    .prose table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 2em 0;
+    }
+    .prose th, .prose td {
+        border: 1px solid #e5e7eb;
+        padding: 0.75em 1em;
+    }
+    .prose th {
+        background-color: #f9fafb;
+        font-weight: 600;
+    }
+    .prose-lg {
+        font-size: 1.125rem;
+        line-height: 1.8;
+    }
+    .prose-lg h1 { font-size: 2.5em; }
+    .prose-lg h2 { font-size: 1.75em; }
+    .prose-lg h3 { font-size: 1.4em; }
+    .prose-lg p { margin-bottom: 1.4em; }
+    .prose-slate { color: #334155; }
+    .prose-slate h1, .prose-slate h2, .prose-slate h3, .prose-slate h4 { color: #0f172a; }
+    .prose-slate strong { color: #0f172a; }
+    .prose-slate blockquote { color: #475569; }
+
+    /* ── Image Lazy Loading with Blur Placeholder ── */
+    .img-lazy-wrapper {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    }
+    .img-lazy {
+        opacity: 0;
+        filter: blur(20px);
+        transition: opacity 0.5s ease-out, filter 0.5s ease-out;
+    }
+    .img-lazy.img-loaded {
+        opacity: 1;
+        filter: blur(0);
+    }
+
+    /* Skeleton loading animation */
+    .img-skeleton {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+        background-size: 200% 100%;
+        animation: skeleton-shimmer 1.5s infinite;
+    }
+    @keyframes skeleton-shimmer {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+    }
+
+    /* Progressive image fade-in */
+    .img-progressive {
+        opacity: 0;
+        transform: scale(1.05);
+        transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    }
+    .img-progressive.img-visible {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    /* Gallery grid optimization */
+    .gallery-grid {
+        content-visibility: auto;
+        contain-intrinsic-size: 200px;
+    }
+}
+
+/* Custom Utilities */
+@layer utilities {
+
+    /* Animations */
+    .animate-on-scroll {
+        @apply opacity-0 translate-y-8 transition-all duration-700;
+    }
+
+    .animate-on-scroll.visible {
+        @apply opacity-100 translate-y-0;
+    }
+
+    /* Background Patterns */
+    .bg-pattern-dots {
+        background-image: radial-gradient(circle, rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+        background-size: 20px 20px;
+    }
+
+    .bg-pattern-grid {
+        background-image:
+            linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+        background-size: 50px 50px;
+    }
+
+    /* Smooth Scroll */
+    .smooth-scroll {
+        scroll-behavior: smooth;
+    }
+
+    /* Swiper Custom Styles */
+    .heroSwiper {
+        width: 100%;
+        height: 400px;
+    }
+
+    @media (min-width: 640px) {
+        .heroSwiper {
+            height: 450px;
+        }
+    }
+
+    @media (min-width: 768px) {
+        .heroSwiper {
+            height: 500px;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .heroSwiper {
+            height: 600px;
+        }
+    }
+
+    .swiper-slide {
+        position: relative;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .carousel-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        z-index: 20;
+    }
+
+    .carousel-gradient {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(35, 105, 230, 0.9) 0%, rgba(32, 58, 114, 0.9) 100%);
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    /* Swiper Pagination Bullets */
+    .swiper-pagination-bullet {
+        width: 10px;
+        height: 10px;
+        background: white;
+        opacity: 0.5;
+        transition: all 0.3s ease;
+    }
+
+    @media (min-width: 768px) {
+        .swiper-pagination-bullet {
+            width: 12px;
+            height: 12px;
+        }
+    }
+
+    .swiper-pagination-bullet-active {
+        opacity: 1;
+        background: #d97706;
+        transform: scale(1.2);
+    }
+
+    /* Dynamic Bullets */
+    .swiper-pagination-bullet-active-main {
+        background: #2369e6;
+    }
+
+    .swiper-pagination-bullet-active-prev,
+    .swiper-pagination-bullet-active-next {
+        background: rgba(35, 105, 230, 0.5);
+    }
+
+    /* Hero Navigation Buttons */
+    .swiper-button-next,
+    .swiper-button-prev {
+        color: white !important;
+        background: rgba(255, 255, 255, 0.15);
+        width: 44px !important;
+        height: 44px !important;
+        border-radius: 50% !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .swiper-button-next:hover,
+    .swiper-button-prev:hover {
+        background: rgba(255, 255, 255, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        transform: scale(1.1);
+    }
+
+    @media (min-width: 768px) {
+        .swiper-button-next,
+        .swiper-button-prev {
+            width: 54px !important;
+            height: 54px !important;
+        }
+    }
+
+    .swiper-button-next:after,
+    .swiper-button-prev:after {
+        color: white !important;
+        font-size: 18px !important;
+        font-weight: 900 !important;
+    }
+
+    /* Hide default Swiper icons on heroSwiper because we use custom FontAwesome chevron icons */
+    .heroSwiper .swiper-button-next:after,
+    .heroSwiper .swiper-button-prev:after,
+    .heroSwiper .swiper-button-next::after,
+    .heroSwiper .swiper-button-prev::after {
+        display: none !important;
+        content: "" !important;
+        content: none !important;
+    }
+
+    @media (min-width: 768px) {
+        .swiper-button-next:after,
+        .swiper-button-prev:after {
+            font-size: 22px !important;
+        }
+    }
+
+    /* Announcement Card Hover Effects */
+    .announcementSwiper .swiper-slide article {
+        cursor: pointer;
+    }
+
+    .announcementSwiper .swiper-slide article:hover {
+        border-color: rgba(35, 105, 230, 0.2);
+    }
+}
+/* ════════════════════════════════════════════════════
+   PROFESSIONAL UI/UX ADDITIONS — IESL WA
+   ════════════════════════════════════════════════════ */
+
+@layer components {
+
+    /* ── Navigation ── */
+    .nav-dropdown-item {
+        @apply flex items-center gap-2.5 px-4 py-2.5 text-sm text-gray-700 hover:bg-brand-50 hover:text-brand-700 transition-colors font-medium;
+    }
+
+    .mobile-nav-item {
+        @apply flex items-center gap-3 px-4 py-3 text-sm font-medium text-white/70 hover:text-white hover:bg-white/8 rounded-lg transition-colors;
+    }
+
+    .mobile-nav-sub-item {
+        @apply block py-2 text-sm text-white/50 hover:text-white/90 transition-colors;
+    }
+
+    /* ── Dropdown Animation ── */
+    .nav-dropdown {
+        transform-origin: top;
+        transition: opacity 0.2s ease-out, transform 0.2s ease-out, visibility 0.2s ease-out;
+    }
+
+    .nav-dropdown-item:first-child {
+        border-radius: 0 0 0 0.75rem;
+    }
+
+    .nav-dropdown-item:last-child {
+        border-radius: 0 0 0.75rem 0;
+    }
+
+    /* ── Mobile Menu Animation ── */
+    #mobile-menu {
+        transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+        overflow: hidden;
+    }
+
+    #mobile-menu.hidden {
+        max-height: 0;
+        opacity: 0;
+    }
+
+    #mobile-menu:not(.hidden) {
+        max-height: 500px;
+        opacity: 1;
+    }
+
+    /* ── Admin Badges ── */
+    .badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+    }
+    .badge-primary   { @apply bg-brand-100 text-brand-800; }
+    .badge-success   { @apply bg-emerald-100 text-emerald-800; }
+    .badge-warning   { @apply bg-amber-100 text-amber-800; }
+    .badge-danger    { @apply bg-red-100 text-red-800; }
+    .badge-info      { @apply bg-sky-100 text-sky-800; }
+    .badge-neutral   { @apply bg-slate-100 text-slate-700; }
+    .badge-purple    { @apply bg-purple-100 text-purple-800; }
+
+    /* ── Admin Tables ── */
+    .admin-table {
+        @apply w-full text-sm text-left border-collapse;
+    }
+    .admin-table thead tr {
+        @apply bg-slate-50 border-b border-slate-200;
+    }
+    .admin-table thead th {
+        @apply px-4 py-3 text-xs font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap;
+    }
+    .admin-table tbody tr {
+        @apply border-b border-slate-100 hover:bg-slate-50/70 transition-colors;
+    }
+    .admin-table tbody td {
+        @apply px-4 py-3.5 text-slate-700 align-middle;
+    }
+    .admin-table tbody tr:last-child {
+        @apply border-b-0;
+    }
+
+    /* ── Table Action Buttons ── */
+    .table-action-btn {
+        @apply w-8 h-8 flex items-center justify-center rounded-lg transition-all duration-200;
+    }
+    .table-action-btn-view {
+        @apply bg-brand-50 text-brand-600 hover:bg-brand-600 hover:text-white;
+    }
+    .table-action-btn-edit {
+        @apply bg-amber-50 text-amber-600 hover:bg-amber-600 hover:text-white;
+    }
+    .table-action-btn-delete {
+        @apply bg-red-50 text-red-600 hover:bg-red-600 hover:text-white;
+    }
+    .table-action-group {
+        @apply flex items-center gap-1.5 justify-end;
+    }
+
+    /* ── Admin Cards ── */
+    .admin-card {
+        @apply bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden;
+    }
+    .admin-card-header {
+        @apply px-6 py-4 border-b border-slate-100 flex items-center justify-between;
+    }
+    .admin-card-title {
+        @apply text-base font-display font-bold text-slate-800;
+    }
+    .admin-card-body {
+        @apply p-6;
+    }
+
+    /* ── Empty State Component ── */
+    .empty-state {
+        @apply flex flex-col items-center justify-center py-12 px-6 text-center;
+    }
+    .empty-state-icon {
+        @apply w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-4;
+    }
+    .empty-state-title {
+        @apply text-slate-600 font-semibold text-base mb-1;
+    }
+    .empty-state-desc {
+        @apply text-slate-400 text-sm;
+    }
+    .empty-state-action {
+        @apply mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-50 text-brand-700 font-semibold text-sm hover:bg-brand-100 transition-colors;
+    }
+
+    /* ── Admin Form Groups ── */
+    .form-group {
+        @apply mb-5;
+    }
+    .form-label {
+        @apply block text-sm font-semibold text-slate-700 mb-1.5;
+    }
+    .form-label-optional::after {
+        content: ' (optional)';
+        @apply text-slate-400 font-normal text-xs;
+    }
+    .form-input {
+        @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-800 text-sm
+               focus:border-brand-500 focus:ring-4 focus:ring-brand-100 focus:outline-none
+               transition-all duration-200 placeholder-slate-400;
+    }
+    .form-input-error {
+        @apply border-red-300 focus:border-red-500 focus:ring-red-100;
+    }
+    .form-select {
+        @apply form-input bg-no-repeat pr-10;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236b7280'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z'/%3E%3C/svg%3E");
+        background-position: right 0.75rem center;
+        background-size: 1.25rem;
+    }
+    .form-textarea {
+        @apply form-input resize-none min-h-[120px];
+    }
+    .form-error {
+        @apply text-xs text-red-600 mt-1.5 flex items-center gap-1;
+    }
+    .form-hint {
+        @apply text-xs text-slate-400 mt-1.5;
+    }
+    .form-success {
+        @apply text-xs text-emerald-600 mt-1.5 flex items-center gap-1;
+    }
+
+    /* ── Admin Action Buttons ── */
+    .btn-admin-primary {
+        @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold
+               shadow-lg shadow-brand-600/20 hover:shadow-brand-600/30 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+    .btn-admin-secondary {
+        @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold
+               border border-slate-200 transition-all duration-200;
+    }
+    .btn-admin-danger {
+        @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-sm font-semibold
+               border border-red-100 hover:border-red-600 transition-all duration-200;
+    }
+    .btn-admin-success {
+        @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white text-sm font-semibold
+               border border-emerald-100 hover:border-emerald-600 transition-all duration-200;
+    }
+    .btn-admin-edit {
+        @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white text-xs font-semibold
+               border border-brand-100 hover:border-brand-600 transition-all duration-200;
+    }
+    .btn-admin-delete {
+        @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-semibold
+               border border-red-100 hover:border-red-600 transition-all duration-200;
+    }
+    .btn-admin-view {
+        @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-600 text-slate-600 hover:text-white text-xs font-semibold
+               border border-slate-100 hover:border-slate-600 transition-all duration-200;
+    }
+
+    /* ── Status Indicators ── */
+    .status-dot {
+        @apply w-2 h-2 rounded-full inline-block flex-shrink-0;
+    }
+    .status-active   { @apply bg-emerald-500 shadow-sm shadow-emerald-400/50; }
+    .status-inactive { @apply bg-slate-300; }
+    .status-pending  { @apply bg-amber-400 shadow-sm shadow-amber-300/50 animate-pulse; }
+    .status-rejected { @apply bg-red-400 shadow-sm shadow-red-300/50; }
+
+    /* ── Loading Spinner ── */
+    .loading-spinner {
+        @apply w-5 h-5 border-2 border-brand-200 border-t-brand-600 rounded-full animate-spin;
+    }
+    .loading-spinner-lg {
+        @apply w-8 h-8 border-3 border-brand-200 border-t-brand-600 rounded-full animate-spin;
+    }
+
+    /* ── Skeleton Loading ── */
+    .skeleton {
+        @apply bg-slate-100 animate-pulse rounded;
+    }
+    .skeleton-text {
+        @apply skeleton h-4 w-full;
+    }
+    .skeleton-title {
+        @apply skeleton h-6 w-3/4;
+    }
+    .skeleton-avatar {
+        @apply skeleton h-10 w-10 rounded-full;
+    }
+    .skeleton-card {
+        @apply skeleton h-24 w-full rounded-xl;
+    }
+
+    /* ── Flash Message Auto-Dismiss Animation ── */
+    .flash-message {
+        @apply animate-fade-in;
+    }
+    .flash-message.dismissing {
+        @apply animate-fade-out opacity-0 translate-y-[-10px];
+    }
+
+    /* ── Pagination ── */
+    .pagination-container {
+        @apply flex items-center justify-between px-4 py-3 bg-white border-t border-slate-100 sm:px-6;
+    }
+    .pagination-info {
+        @apply text-sm text-slate-500;
+    }
+    .pagination-links {
+        @apply flex items-center gap-1;
+    }
+    .pagination-link {
+        @apply px-3 py-1.5 text-sm font-medium rounded-lg transition-colors;
+    }
+    .pagination-link-active {
+        @apply bg-brand-600 text-white;
+    }
+    .pagination-link-inactive {
+        @apply text-slate-600 hover:bg-slate-100;
+    }
+    .pagination-link-disabled {
+        @apply text-slate-300 cursor-not-allowed;
+    }
+
+    /* ── Frontend Stat Cards ── */
+    .stat-card {
+        @apply bg-white rounded-2xl p-8 text-center border border-gray-100 shadow-sm
+               hover:shadow-md hover:-translate-y-1 transition-all duration-300;
+    }
+
+    /* ── Hero section utilities ── */
+    .hero-gradient {
+        background: linear-gradient(135deg, rgba(15,23,41,0.82) 0%, rgba(26,47,90,0.80) 50%, rgba(35,105,230,0.70) 100%);
+    }
+
+    /* ── Section divider ── */
+    .section-divider {
+        @apply w-16 h-1 bg-gradient-to-r from-brand-500 to-accent-500 rounded-full mx-auto;
+    }
+    .section-divider-left {
+        @apply w-16 h-1 bg-gradient-to-r from-brand-500 to-accent-500 rounded-full;
+    }
+
+    /* ── Event Date Badge ── */
+    .event-date-badge {
+        @apply w-14 text-center bg-brand-900 rounded-xl overflow-hidden flex-shrink-0 shadow-md;
+    }
+    .event-date-badge-month {
+        @apply block bg-brand-600 text-white text-[10px] font-bold uppercase tracking-wider py-1;
+    }
+    .event-date-badge-day {
+        @apply block text-white font-black text-2xl leading-none py-2;
+    }
+
+    /* ── Category chip ── */
+    .category-chip {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-100;
+    }
+
+    /* ── Gradient Section Background ── */
+    .section-alt {
+        @apply bg-gradient-to-br from-gray-50 to-white;
+    }
+
+    /* ── Breadcrumb ── */
+    .breadcrumb-container {
+        @apply flex items-center gap-2 text-sm;
+    }
+    .breadcrumb-item {
+        @apply text-slate-400 hover:text-brand-600 transition-colors;
+    }
+    .breadcrumb-item-active {
+        @apply text-slate-700 font-semibold;
+    }
+    .breadcrumb-separator {
+        @apply text-slate-300;
+    }
+
+    /* ── Animate Pulse Subtle (for pending status) ── */
+    .animate-pulse-subtle {
+        animation: pulseSubtle 2s ease-in-out infinite;
+    }
+
+    /* ── Line Clamp ── */
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    /* ── Focus Visible (Accessibility) ── */
+    *:focus-visible {
+        @apply outline-none ring-2 ring-brand-500 ring-offset-2;
+    }
+
+}
+
+@layer utilities {
+    /* Hide scrollbar utility */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Text balance */
+    .text-balance { text-wrap: balance; }
+
+    /* bg white/8 */
+    .bg-white\/8 { background-color: rgba(255,255,255,0.08); }
+    .border-white\/8 { border-color: rgba(255,255,255,0.08); }
+    .hover\:bg-white\/8:hover { background-color: rgba(255,255,255,0.08); }
+    .hover\:bg-white\/10:hover { background-color: rgba(255,255,255,0.10); }
+
+    /* Admin sidebar nav item active with left border */
+    .sidebar-active {
+        @apply bg-brand-600 text-white;
+    }
+
+    /* Truncate text with tooltip hint */
+    .truncate-hover {
+        @apply truncate;
+    }
+
+    /* Focus ring utility */
+    .focus-ring {
+        @apply focus:ring-4 focus:ring-brand-100 focus:ring-offset-0;
+    }
+
+    /* Card hover lift */
+    .hover-card-lift {
+        @apply hover:-translate-y-1 hover:shadow-lg transition-all duration-300;
+    }
+
+    /* Button press effect */
+    .btn-press {
+        @apply active:scale-[0.98] transition-transform duration-100;
+    }
+
+    /* Gradient border */
+    .gradient-border {
+        border: 1px solid transparent;
+        background: linear-gradient(white, white) padding-box, linear-gradient(135deg, #2369e6, #d97706) border-box;
+    }
+
+    /* Fade out animation */
+    .animate-fade-out {
+        animation: fadeOut 0.3s ease-out forwards;
+    }
+
+    /* Slide up animation */
+    .animate-slide-up {
+        animation: slideUp 0.3s ease-out forwards;
+    }
+
+    /* Fade in animation */
+    .animate-fade-in {
+        animation: fadeIn 0.3s ease-out forwards;
+    }
+
+    /* Pulse subtle animation */
+    @keyframes pulseSubtle {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeOut {
+        from { opacity: 1; transform: translateY(0); }
+        to { opacity: 0; transform: translateY(-10px); }
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Toast notification styles */
+    .toast-notification {
+        @apply fixed top-4 right-4 z-[100] max-w-sm;
+    }
+    .toast-success {
+        @apply bg-emerald-600 text-white;
+    }
+    .toast-error {
+        @apply bg-red-600 text-white;
+    }
+    .toast-warning {
+        @apply bg-amber-500 text-white;
+    }
+    .toast-info {
+        @apply bg-brand-600 text-white;
+    }
+}
+
+/* ── Dark mode (class-based, opt-in via the header toggle) ──
+   Scoped to the public site body (.frontend-site) so the admin panel keeps
+   its own fixed light/dark sidebar styling. */
+html.dark .frontend-site { color-scheme: dark; background-color: #0b1220; color: #e2e8f0; }
+html.dark .frontend-site .bg-white { background-color: #111a2e; }
+html.dark .frontend-site .bg-gray-50 { background-color: #0f172a; }
+html.dark .frontend-site .bg-gray-100 { background-color: #1e293b; }
+html.dark .frontend-site .bg-brand-50 { background-color: rgba(35, 105, 230, 0.12); }
+html.dark .frontend-site .text-gray-900,
+html.dark .frontend-site .text-gray-800 { color: #f1f5f9; }
+html.dark .frontend-site .text-gray-700,
+html.dark .frontend-site .text-gray-600 { color: #cbd5e1; }
+html.dark .frontend-site .text-gray-500 { color: #94a3b8; }
+html.dark .frontend-site .border-gray-100,
+html.dark .frontend-site .border-gray-200,
+html.dark .frontend-site .border-slate-200 { border-color: rgba(255, 255, 255, 0.12); }
+html.dark .frontend-site .card-luxury { background-color: #111a2e; border-color: rgba(255, 255, 255, 0.08); }
+html.dark .frontend-site .prose { color: #cbd5e1; }
+html.dark .frontend-site .prose h1,
+html.dark .frontend-site .prose h2,
+html.dark .frontend-site .prose h3,
+html.dark .frontend-site .prose h4,
+html.dark .frontend-site .prose strong { color: #f1f5f9; }

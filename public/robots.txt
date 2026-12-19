@@ -1,0 +1,118 @@
+# Robots.txt for IESL WA
+# Optimized for SEO, AEO (Answer Engine Optimization), LEO (Local Engine Optimization), and GEO (Generative Engine Optimization)
+# Updated: 2026-12-18
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /super-admin/
+Disallow: /profile
+Disallow: /login
+Disallow: /logout
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /confirm-password
+Disallow: /verify-email
+Disallow: /search
+Disallow: /health
+Disallow: /api/
+Disallow: /membership/verify/
+Disallow: /membership/cancel/
+Disallow: /become-a-partner/thank-you
+Disallow: /storage/logs/
+Disallow: /*.xlsx$
+Disallow: /*.doc$
+Disallow: /*.docx$
+Disallow: /*.css$
+Disallow: /*.js$
+Disallow: /*.woff$
+Disallow: /*.woff2$
+Disallow: /*.ttf$
+
+# Sitemap Location
+Sitemap: https://ieslwa.org/sitemap.xml
+
+# Search engines — explicit allow + the same private-path rules so the
+# specific groups below do not accidentally re-open private areas.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Yandex
+User-agent: Applebot
+Allow: /
+Disallow: /admin/
+Disallow: /super-admin/
+Disallow: /login
+Disallow: /logout
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /confirm-password
+Disallow: /profile
+Disallow: /search
+Disallow: /health
+Disallow: /api/
+Disallow: /membership/verify/
+Disallow: /membership/cancel/
+Disallow: /become-a-partner/thank-you
+Disallow: /storage/logs/
+
+# AI/LLM Crawlers - Allow for AEO/GEO Optimization (Answer & Generative Engine Optimization)
+# These help AI search engines like ChatGPT, Gemini, Perplexity understand our content
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: Google-Extended
+User-agent: Anthropic-AI
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Cohere-AI
+User-agent: YouBot
+User-agent: AI2Bot
+User-agent: DeepSeek
+User-agent: DeepSeekBot
+User-agent: AmazonBot
+User-agent: FacebookBot
+User-agent: Twitterbot
+Allow: /
+Disallow: /admin/
+Disallow: /super-admin/
+Disallow: /login
+Disallow: /logout
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /confirm-password
+Disallow: /profile
+Disallow: /search
+Disallow: /health
+Disallow: /api/
+Disallow: /membership/verify/
+Disallow: /membership/cancel/
+Disallow: /become-a-partner/thank-you
+Disallow: /storage/logs/
+
+# Image Crawlers - Allow for visual SEO
+User-agent: Googlebot-Image
+User-agent: Bingbot-Image
+Allow: /gallery/
+Allow: /storage/
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.png$
+Allow: /*.gif$
+Allow: /*.webp$
+Disallow: /admin/
+Disallow: /super-admin/
+
+# Aggressive SEO crawlers — slow them down
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+User-agent: MJ12bot
+Crawl-delay: 5

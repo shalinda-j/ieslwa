@@ -1,0 +1,43 @@
+# Environment, credentials and deployment backups
+/.env
+/.env.*
+/.deploy-backup*
+/auth.json
+
+# Logs and local OS files
+/error_log
+/public/error_log
+*.log
+.DS_Store
+
+# Dependencies
+/vendor/
+/node_modules/
+/public/hot
+
+# Laravel runtime files
+/storage/*.key
+/storage/database.sqlite
+/storage/carousel/
+/storage/app/private/*
+!/storage/app/private/.gitignore
+/storage/app/public/*
+/storage/framework/cache/*
+!/storage/framework/cache/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/framework/views/*
+!/storage/framework/views/.gitignore
+/storage/framework/testing/*
+!/storage/framework/testing/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
+
+# SQLite databases
+/database/*.sqlite*
+
+# Storage symlink and build caches
+/public/storage
+/.phpunit.cache/
+/.idea/
+/.vscode/
